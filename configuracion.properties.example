@@ -1,0 +1,5 @@
+# Copiar a configuracion.properties en la raíz del proyecto.
+# Elegir UNA de las tres bases para esta ejecución.
+db.url=jdbc:postgresql://localhost:5432/pican_central
+db.usuario=pican_app
+db.contrasena=

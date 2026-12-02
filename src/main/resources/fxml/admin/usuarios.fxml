@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pican.controller.UsuariosController" spacing="12" styleClass="panel">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+    <Label text="Administre las cuentas de esta instalación. Los usuarios de otras bases no se modifican." wrapText="true" styleClass="secundario"/>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button text="Nuevo usuario" onAction="#crear"/>
+        <Button text="Actualizar" onAction="#cargar" styleClass="boton-secundario"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="cantidad" styleClass="secundario"/>
+    </HBox>
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS" minHeight="170" prefHeight="250">
+        <columns>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="140"/>
+            <TableColumn fx:id="colUsuario" text="Usuario" prefWidth="90"/>
+            <TableColumn fx:id="colRol" text="Rol" prefWidth="155"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="75"/>
+        </columns>
+        <placeholder><Label text="No hay usuarios para mostrar."/></placeholder>
+    </TableView>
+    <FlowPane hgap="8" vgap="8">
+        <Button fx:id="editar" text="Editar" onAction="#editar" styleClass="boton-secundario"/>
+        <Button fx:id="contrasena" text="Restablecer contraseña" onAction="#restablecer" styleClass="boton-secundario"/>
+        <Button fx:id="estado" text="Desactivar" onAction="#cambiarEstado" styleClass="boton-secundario"/>
+    </FlowPane>
+    <Label fx:id="mensaje" wrapText="true" styleClass="secundario"/>
+</VBox>

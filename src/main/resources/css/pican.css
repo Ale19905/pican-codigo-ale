@@ -1,0 +1,70 @@
+/* Identidad visual compartida: blanco, marrón y verde institucional. */
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+    -pican-marron: #633F2C;
+    -pican-marron-claro: #A87955;
+    -pican-verde: #39764A;
+    -pican-fondo: #F5F1EC;
+    -pican-texto: #302822;
+    -pican-borde: #E3D9CF;
+    -fx-accent: -pican-verde;
+    -fx-focus-color: -pican-verde;
+}
+.pagina, .contenido, .contenido-scroll, .contenido-scroll > .viewport {
+    -fx-background-color: -pican-fondo;
+}
+.label { -fx-text-fill: -pican-texto; }
+.cabecera { -fx-background-color: -pican-marron; }
+.titulo-cabecera { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.subtitulo-cabecera { -fx-text-fill: #E6D6C7; }
+.titulo { -fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: -pican-marron; }
+.secundario { -fx-text-fill: #6E5C50; }
+.etiqueta { -fx-font-weight: bold; -fx-text-fill: -pican-marron; }
+.panel {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: -pican-borde;
+    -fx-border-radius: 9;
+}
+.estado { -fx-font-size: 18px; -fx-font-weight: bold; }
+.correcto { -fx-text-fill: -pican-verde; }
+.aviso { -fx-text-fill: #985C10; }
+.error { -fx-text-fill: #B42318; }
+.neutral { -fx-text-fill: -pican-marron; }
+.button {
+    -fx-background-color: -pican-verde;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #2D5F3B; }
+.button:focused { -fx-border-color: -pican-marron-claro; -fx-border-width: 2; -fx-border-radius: 5; }
+.pie { -fx-background-color: white; -fx-border-color: -pican-borde transparent transparent transparent; }
+
+.boton-menu { -fx-alignment: CENTER-LEFT; -fx-background-color: transparent; -fx-wrap-text: true; }
+.boton-menu:hover { -fx-background-color: #79553E; }
+.boton-menu.boton-menu-activo, .boton-menu.boton-menu-activo:hover {
+    -fx-background-color: -pican-verde;
+}
+/* El foco del teclado se indica con el borde, no con el color de sección activa. */
+.boton-menu:focused { -fx-border-color: -pican-marron-claro; }
+.text-field, .password-field, .combo-box { -fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: -pican-borde; }
+
+.boton-secundario {
+    -fx-background-color: white;
+    -fx-text-fill: -pican-marron;
+    -fx-border-color: -pican-borde;
+    -fx-border-radius: 5;
+}
+.boton-secundario:hover { -fx-background-color: -pican-fondo; }
+.lista-instalaciones { -fx-border-color: -pican-borde; -fx-background-color: white; }
+.lista-instalaciones .list-cell { -fx-padding: 13 12; -fx-font-size: 15px; }
+.lista-instalaciones .list-cell:filled:selected { -fx-background-color: -pican-verde; -fx-text-fill: white; }
+
+/* El menú puede desplazarse cuando hay más opciones que espacio vertical. */
+.menu-scroll, .menu-scroll > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+
+.grafico-informe .default-color0.chart-bar { -fx-bar-fill: -pican-verde; }

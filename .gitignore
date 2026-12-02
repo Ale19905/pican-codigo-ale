@@ -1,0 +1,10 @@
+/target/
+/.idea/
+*.iml
+/configuracion.properties
+*.log
+*.backup
+*.dump
+
+/instalaciones.properties
+/pican-conexiones-*.tmp

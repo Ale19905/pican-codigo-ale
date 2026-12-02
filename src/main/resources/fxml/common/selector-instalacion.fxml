@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.pican.controller.SelectorInstalacionController" styleClass="pagina">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18" styleClass="cabecera">
+            <padding><Insets top="18" right="28" bottom="18" left="28"/></padding>
+            <ImageView fitWidth="155" fitHeight="64" preserveRatio="true">
+                <image><Image url="@../../images/logo-pican.png"/></image>
+            </ImageView>
+            <VBox spacing="5">
+                <Label text="Sistema de Gestión de Información Operativa" styleClass="titulo-cabecera" wrapText="true"/>
+                <Label text="Empresa Avícola Pinar del Río" styleClass="subtitulo-cabecera"/>
+            </VBox>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="contenido-scroll">
+            <content>
+                <VBox spacing="14" styleClass="contenido">
+                    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+                    <Label text="Seleccionar instalación" styleClass="titulo"/>
+                    <Label text="Cada instalación trabaja con su propia base de datos y sus propios usuarios." styleClass="secundario" wrapText="true"/>
+                    <VBox spacing="12" styleClass="panel">
+                        <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+                        <Label text="Instalaciones disponibles" styleClass="etiqueta"/>
+                        <ListView fx:id="lista" prefHeight="174" styleClass="lista-instalaciones"/>
+                        <HBox spacing="9" alignment="CENTER_LEFT">
+                            <Button fx:id="agregar" text="Agregar" onAction="#agregar" styleClass="boton-secundario"/>
+                            <Button fx:id="editar" text="Editar" onAction="#editar" styleClass="boton-secundario"/>
+                            <Button fx:id="quitar" text="Quitar" onAction="#quitar" styleClass="boton-secundario"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="recargar" text="Recargar" onAction="#recargar" styleClass="boton-secundario"/>
+                        </HBox>
+                        <Label fx:id="mensaje" wrapText="true" styleClass="secundario"/>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Button fx:id="continuar" text="Continuar" onAction="#continuar" defaultButton="true"/>
+                            <ProgressIndicator fx:id="progreso" maxWidth="24" maxHeight="24" visible="false" managed="false"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox styleClass="pie" alignment="CENTER_LEFT">
+            <padding><Insets top="10" right="28" bottom="10" left="28"/></padding>
+            <Label text="PICAN · PostgreSQL local" styleClass="etiqueta"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Versión 1.0.0" styleClass="secundario"/>
+        </HBox>
+    </bottom>
+</BorderPane>

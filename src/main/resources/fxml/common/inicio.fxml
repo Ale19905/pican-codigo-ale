@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.pican.controller.InicioController" styleClass="pagina">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18" styleClass="cabecera">
+            <padding><Insets top="18" right="28" bottom="18" left="28"/></padding>
+            <ImageView fitWidth="155" fitHeight="64" preserveRatio="true">
+                <image><Image url="@../../images/logo-pican.png"/></image>
+            </ImageView>
+            <VBox spacing="5">
+                <Label text="Sistema de Gestión de Información Operativa" styleClass="titulo-cabecera" wrapText="true"/>
+                <Label text="Empresa Avícola Pinar del Río" styleClass="subtitulo-cabecera"/>
+            </VBox>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="contenido-scroll">
+            <content>
+                <VBox spacing="16" styleClass="contenido">
+                    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+                    <Label text="Comprobación del entorno" styleClass="titulo"/>
+                    <Label text="Verifique la conexión local y los datos iniciales de la instalación." styleClass="secundario" wrapText="true"/>
+                    <VBox spacing="10" styleClass="panel">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <Label fx:id="estado" text="Comprobando…" styleClass="estado" wrapText="true"/>
+                        <Label fx:id="detalle" styleClass="secundario" wrapText="true"/>
+                        <GridPane hgap="18" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="150"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Base de datos" styleClass="etiqueta" GridPane.rowIndex="0"/>
+                            <Label fx:id="baseDatos" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            <Label text="Tablas del modelo" styleClass="etiqueta" GridPane.rowIndex="1"/>
+                            <Label fx:id="tablas" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="Catálogos iniciales" styleClass="etiqueta" GridPane.rowIndex="2"/>
+                            <Label fx:id="catalogos" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            <Label text="Modalidad" styleClass="etiqueta" GridPane.rowIndex="3"/>
+                            <Label fx:id="modalidad" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            <Label text="Referencias históricas" styleClass="etiqueta" GridPane.rowIndex="4"/>
+                            <Label fx:id="historicos" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                        </GridPane>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Button fx:id="botonComprobar" text="Volver a comprobar" onAction="#comprobar"/>
+                            <Button fx:id="botonCambiar" text="Cambiar instalación" onAction="#cambiarInstalacion" styleClass="boton-secundario"/>
+                            <Button fx:id="botonContinuar" text="Continuar" disable="true" onAction="#continuar"/>
+                            <ProgressIndicator fx:id="progreso" prefWidth="24" prefHeight="24" maxWidth="24" maxHeight="24"/>
+                        </HBox>
+                    </VBox>
+                    <Label text="Configuración local · PostgreSQL" styleClass="secundario"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox styleClass="pie" alignment="CENTER_LEFT">
+            <padding><Insets top="10" right="28" bottom="10" left="28"/></padding>
+            <Label text="PICAN" styleClass="etiqueta"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Versión 1.0.0" styleClass="secundario"/>
+        </HBox>
+    </bottom>
+</BorderPane>

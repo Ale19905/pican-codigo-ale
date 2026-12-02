@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pican.controller.LoginController" styleClass="pagina">
+<top><HBox alignment="CENTER_LEFT" spacing="18" styleClass="cabecera"><padding><Insets top="18" right="28" bottom="18" left="28"/></padding><ImageView fitWidth="155" fitHeight="64" preserveRatio="true"><image><Image url="@../../images/logo-pican.png"/></image></ImageView><VBox spacing="5"><Label text="Sistema de Gestión de Información Operativa" styleClass="titulo-cabecera" wrapText="true"/><Label text="Empresa Avícola Pinar del Río" styleClass="subtitulo-cabecera"/></VBox></HBox></top>
+<center><StackPane styleClass="contenido"><padding><Insets top="24" right="24" bottom="24" left="24"/></padding><VBox maxWidth="520" maxHeight="390" spacing="12" styleClass="panel"><padding><Insets top="25" right="28" bottom="25" left="28"/></padding><Label text="Iniciar sesión" styleClass="titulo"/><Label fx:id="instalacion" wrapText="true" text="Consultando instalación…" styleClass="secundario"/><Label text="Nombre de usuario"/><TextField fx:id="usuario" promptText="Usuario"/><Label text="Contraseña"/><PasswordField fx:id="contrasena" onAction="#entrar"/><Label fx:id="mensaje" wrapText="true" styleClass="aviso"/><HBox spacing="10"><Button fx:id="volver" text="Cambiar instalación" onAction="#volver"/><Button fx:id="entrar" text="Iniciar sesión" onAction="#entrar" defaultButton="true"/></HBox></VBox></StackPane></center>
+</BorderPane>

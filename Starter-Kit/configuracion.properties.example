@@ -1,0 +1,5 @@
+# Renombrar a configuracion.properties en la carpeta personal PICAN.
+# Elegir la base creada en PostgreSQL y completar la contrasena de pican_app.
+db.url=jdbc:postgresql://localhost:5432/pican_central
+db.usuario=pican_app
+db.contrasena=

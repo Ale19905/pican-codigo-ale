@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pican.controller.PartesProduccionController" spacing="10" styleClass="panel">
+    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+    <Label fx:id="unidad" styleClass="etiqueta" wrapText="true"/>
+    <Label text="Registre la producción diaria de su unidad y consulte sus partes." wrapText="true" styleClass="secundario"/>
+    <FlowPane hgap="8" vgap="6">
+        <VBox spacing="3"><Label text="Desde"/><DatePicker fx:id="desde" editable="false" prefWidth="140"/></VBox>
+        <VBox spacing="3"><Label text="Hasta"/><DatePicker fx:id="hasta" editable="false" prefWidth="140"/></VBox>
+        <VBox spacing="3"><Label text="Estado"/><ComboBox fx:id="filtroEstado" prefWidth="170"/></VBox>
+    </FlowPane>
+    <FlowPane hgap="8" vgap="6">
+        <Button fx:id="nuevo" text="Nuevo parte" onAction="#crear"/>
+        <Button text="Actualizar" onAction="#cargar" styleClass="boton-secundario"/>
+        <Button text="Limpiar filtros" onAction="#limpiarFiltros" styleClass="boton-secundario"/>
+        <Label fx:id="cantidad" styleClass="secundario"/>
+    </FlowPane>
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS" minHeight="115" prefHeight="220">
+        <columns>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="95"/>
+            <TableColumn fx:id="colHuevos" text="Huevos" prefWidth="100"/>
+            <TableColumn fx:id="colCarne" text="Carne (kg)" prefWidth="95"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="145"/>
+            <TableColumn fx:id="colVersion" text="Versión" prefWidth="65"/>
+        </columns>
+        <placeholder><Label text="No hay partes para mostrar."/></placeholder>
+    </TableView>
+    <FlowPane hgap="8" vgap="6">
+        <Button fx:id="editar" text="Editar" onAction="#editar" styleClass="boton-secundario"/>
+        <Button fx:id="detalle" text="Ver detalle" onAction="#detalle" styleClass="boton-secundario"/>
+        <Button fx:id="historial" text="Historial de versiones" onAction="#historial" styleClass="boton-secundario"/>
+    </FlowPane>
+    <Label fx:id="motivo" wrapText="true" styleClass="error"/>
+    <Label fx:id="mensaje" wrapText="true" styleClass="secundario"/>
+</VBox>
